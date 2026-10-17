@@ -1,0 +1,346 @@
+{% load static %}
+{% load i18n %}
+{% load forum_permission_tags %}
+<!DOCTYPE html>
+<html {% get_current_language as LANGUAGE_CODE %}lang="{{ LANGUAGE_CODE }}">
+  <head>
+    
+    {% block head %}
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0"/>
+
+    <title>{% block title %}{{ site.name }}{% endblock %}</title>
+    <meta name="created" content="{% now "jS M Y h:i" %}" />
+    <meta name="description" content="{% block meta_description %}{% endblock meta_description %}" />
+    <meta name="keywords" content="{% block meta_keywords %}{% endblock meta_keywords %}"/>
+
+    <!-- HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+        <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    {% endblock head %}
+
+    {% block css %}
+
+  <link rel="icon" href="{% static 'media/TCE.png' %}" type="image/icon type">
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+
+  
+    {% endblock css %}
+
+    {% block extra_css %}
+    {% endblock extra_css %}
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+      html {
+  position: relative;
+  min-height: 100%;
+  padding-bottom:90px;
+}
+body {
+  margin-bottom: 90px;
+}
+footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 90px;
+}
+    body {
+      color: #333333;
+      font-family: 'Poppins', sans-serif;
+      background-color: #c4c3c3;
+      text-decoration: none !important;
+    
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      text-decoration: none !important;
+    }
+    
+    h1,
+    h2,
+    h3,
+    h5,
+    h4,
+    h6 {
+      color: #444444;
+    }
+    
+    fieldset {
+      color: black;
+    }
+    
+    dl {
+      color: black;
+    }
+    
+    ul {
+      margin: 0;
+    }
+    
+    a {
+      color: #7C041B;
+    }
+    
+    .bg-white-text {
+      color: #ffffff !important;
+    }
+    
+    a:hover {
+      color: #7C041B;
+      opacity: .7;
+      text-decoration: none;
+    }
+    
+    .active {
+      color: #a19975;
+    }
+    
+    section {
+      padding: 0px 0;
+    }
+    
+    .bg-primary {
+      background-color: #7C041B !important;
+    }
+    
+    .bg-light {
+      background-color: #a19975 !important;
+    }
+    
+    .bg-grey {
+      background-color: antiquewhite !important;
+    }
+    
+    .bg-white {
+      background-color: white;
+    }
+    
+    .navbar {
+      min-height: 60px;
+    }
+    
+    .nav-link {
+      color: #a19975;
+      padding-left: 50px !important;
+    }
+    
+    @media (max-width: 800px) {
+      .nav-link {
+        padding-left: 10px !important;
+        padding-top: 30px !important;
+      }
+      }
+    
+    .navbar-nav .nav-link {
+      font-size: 17px;
+      font-weight: 500;
+    }
+    
+    .container .navbar-brand {
+      font-size: 22px;
+      font-weight: 600;
+    }
+    
+    .navbar-toggler:focus {
+      box-shadow: none;
+      outline: none;
+    }
+    
+    .bg-steel {
+      background-color: #7C041B;
+    }
+    
+    
+    .content-section {
+      background: #ffffff;
+      padding: 10px 20px;
+      border: 1px solid #dddddd;
+      border-radius: 3px;
+      margin-bottom: 20px;
+    }
+    
+    
+    footer {
+      padding: 10px 0;
+      text-align: center;
+    }
+    
+    .slider-content .head {
+      font-size: 20px;
+      font-weight: 500;
+    }
+    
+    @media (max-width: 947px) {
+    
+      .slider-content .head {
+        font-size: 16px;
+        font-weight: 600;
+      }
+    }
+    
+    
+    
+    @media (max-width: 690px) {
+      .max-width {
+        padding: 0 10px;
+      }
+    
+      .slider-content .head {
+        font-size: 16px;
+        font-weight: 600;
+      }
+    }
+    
+    @media (max-width: 500px) {
+      .slider-content .head {
+        font-size: 15px;
+        font-weight: 600;
+      }
+    }
+    
+    
+    
+    .slider-2 .max-width {
+      margin: auto 0 auto 30px;
+    }
+    
+    @media (max-width: 551px) {
+    
+      .slider-2 {
+        height: 50vh;
+        opacity: 0.9;
+        margin: auto 0 auto 0px;
+      }
+    }
+    
+    
+    
+    </style>
+  </head>
+  <body>
+    {% block js %}
+
+<script type="text/javascript">
+  $(function() {
+    machina.init();
+    {% block onbodyload %}{% endblock onbodyload %}
+  });
+</script>
+    {% endblock js %}
+
+   
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container">
+      <a class="navbar-brand mr-4" href="/forum" data-toggle="collapse" title="Back to Home">
+        <img src="{% static 'media/TCE.png' %}" width="40" height="40" alt=""> &nbsp; TCE Coders Club
+      </a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        
+        <form class="form-inline my-2 ml-3 my-lg-0" role="search" action="{% url 'forum_search:search' %}">
+          <input class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search" name="q">
+          <button class="btn btn-outline-light my-2 my-sm-0" type="submit">{% trans "Search" %}</button>
+        </form>
+        <!-- <ul class="navbar-nav mr-auto">
+          <li class="nav-item"><a class="nav-item nav-link active" href="{% url 'forum_search:search' %}">{% trans "Advanced search" %}</a>
+          </li></ul> -->
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item"><a class="nav-item nav-link active" href="{% url 'home' %}"> Home</a>
+          </li></ul>
+        <ul class="nav navbar-nav navbar-right">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-expanded="false">
+              <span class="glyphicon glyphicon-user"></span>
+              <strong>{{request.user.get_username}}</strong>
+              <span class="glyphicon glyphicon-chevron-down"></span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
+              <p><strong class="dropdown-item text-center">{{request.user.get_full_name}}</strong></p>
+              <div class="dropdown-divider"></div>
+              <a href="/forum/member/profile/edit/ " class="btn btn-primary btn-block dropdown-item text-center">Profile</a>
+              <div class="dropdown-divider"></div>
+              <a href="/sign-out" class="btn btn-danger btn-block dropdown-item text-center">Sign out</a>
+            </div>
+          </li>
+          
+          
+        </ul>
+      </div>
+        
+      </div>
+    </nav>
+    
+    {% if not request.user.is_authenticated %}
+    <div class="row">
+      <div class="col-sm-3">
+    
+      </div>
+      <div class="col-sm-6">
+          <div class="card shadow mb-5 bg-white rounded">
+              <div class="card-header">
+                  Sign In To Access Forum
+              </div>
+              <div class="card-body">
+                  <a class="btn btn-success" href="{% url 'signin' %}" role="button">Sign IN</a>
+              </div>
+          </div>
+      </div>
+    </div>
+    {%else%}
+    
+    <div class="my-5 container" id="main_container">
+      <div class="row">
+        <div class="col-12">
+          {% block breadcrumb %}{% include "partials/breadcrumb.html" %}{% endblock breadcrumb %}
+          <div class="float-right controls-link-wrapper">
+          {% spaceless %}
+          {% if not request.user.is_anonymous %}
+            <a href="{% url 'forum_member:user_subscriptions' %}" class="d-inline-block ml-3"><i class="fas fa-bookmark">&nbsp;</i>{% trans "Subscriptions" %}</a>
+            <a href="{% url 'forum_member:user_posts' request.user.id %}" class="d-inline-block ml-3"><i class="fas fa-comments">&nbsp;</i>{% trans "View my posts" %}</a>
+          {% endif %}
+          {% get_permission 'can_access_moderation_queue' request.user as can_access_moderation_queue %}
+          {% if can_access_moderation_queue %}
+            <a href="{% url 'forum_moderation:queue' %}" class="d-inline-block ml-3"><i class="fas fa-gavel">&nbsp;</i>{% trans "Moderation queue" %}</a>
+          {% endif %}
+          {% endspaceless %}
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <br />
+          {% block messages %}{% include "partials/messages.html" %}{% endblock messages %}
+        </div>
+      </div>
+      
+      {% block content %}
+      {% endblock content %}
+      
+    </div>{% endif %}
+    <footer class="bg-primary footer">
+      <div class="container">
+  
+        <div class="row mt-3">
+          <div class="col-md-12 mb-3" style="color: white;">
+            <span>TCE Coders Club | &#169; </span> Department of CSE, TCE</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+    
+    {% block extra_js %}
+    
+    {% endblock extra_js %}
+  </body>
+</html>

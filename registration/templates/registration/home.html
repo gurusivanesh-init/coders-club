@@ -1,0 +1,153 @@
+{% extends "registration/base.html" %}
+{% block fullview %}
+{% load static %}
+<style>
+    .box .img-fluid {
+        display: block;
+        text-align: center;
+        justify-content: center;
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 600px;
+        width: 40%;
+    }
+
+    .slider-2 {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: url("{% static 'media/background.jpg' %}") no-repeat center;
+        height: 67vh;
+        color: #fff;
+        min-height: 400px;
+        background-size: cover;
+        /* background-attachment: fixed; */
+        opacity: 1;
+        padding: 0px 120px;
+    }
+
+    @media (max-width: 991px) {
+        .max-width {
+            padding: 0 20px;
+        }
+
+        .slider-2 {
+            padding: 0px 0px;
+        }
+    }
+</style>
+<div id="carouselExampleControls" class="carousel slide" data-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <div class="slider-2" id="slider">
+                
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+<br><br>
+<div class="row bg-white">
+    <div class="col-sm-12">
+        <div class="mb-2 bg-white rounded">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-4 mx-auto my-auto">
+                        <div class="box "> <img class="img-fluid" src="{% static 'media/tceLogo.png' %}">
+                        </div>
+                    </div>
+                    <div class="col-sm-8 mx-auto my-auto">
+                        <br>
+                        <h5 class="fw-bold">About TCE</h5><p style="text-align: justify !important;">
+                        Spread across 143 acres, The institution and hostels are located near Thirupparankundram on the
+                        outskirts of Madurai, 8 kilometres south-west of the city of Madurai. With the motto of "வினையே
+                        உயிர்" (Duty is Life), TCE aims at creating quality professionals to meet the emerging
+                        industrial and social needs through innovative teaching, applied research and industrial
+                        interaction.</p>
+                        <a href="https://www.tce.edu/" class="card-link" onclick="return ! window.open(this.href);">More
+                            Details</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-12 bg-grey">
+        <div class="mb-2 bg-grey rounded">
+            <div class="card-body text-justify">
+                <div class="row">
+
+                    <div class="col-sm-8 mx-auto my-auto">
+                        <br>
+                        <h5 class="fw-bold">About CSE Department</h5><p style="text-align: justify !important;">
+                        The FIST Supported Computer Science and Engineering Department has Knowledge Engineering as its
+                        theme area. The Department has laboratories supported by Microsoft, Intel, TCS and HP. The
+                        Department
+                        has the privilege of having completed many R&D projects from RCI, AICTE, UGC, DIT and DST. The
+                        Department was a consortium partner of CDBR-Smart and Secure Environment project sponsored by
+                        NTRO, New Delhi.
+                        The Department has an active collaboration with EMC Data Storage Systems, Yahoo India, Adobe,
+                        Intel
+                        and CTS. As a Prometric Center, six international certification programs are offered. The
+                        Department is
+                        responsible for Design and Development of College Management Information System which has
+                        received much National level recognition. Journals.</p>
+                        <br> 
+                        <a href="https://www.tce.edu/dept/cse/home" class="card-link"
+                            onclick="return ! window.open(this.href);">More Details</a>
+                    </div>
+                    <div class="col-sm-4 mx-auto my-auto">
+                        <div class="box "> <img class="img-fluid" src="{% static 'media/cs1.png' %}">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-12">
+        <div class="mb-2 bg-white rounded">
+            <div class="card-body text-justify">
+                <div class="row">
+                    <div class="col-sm-4 mx-auto my-auto">
+                        <div class="box "> <img class="img-fluid" src="{% static 'media/codersclub.png' %}">
+                        </div>
+                    </div>
+                    <div class="col-sm-8 mx-auto my-auto">
+                        <br>
+                        <h5 class="fw-bold">About Coders Club</h5><p style="text-align: justify !important;">
+                        Coders Club Department of Computer Science - Thiagarajar college of Engineering, aims to
+                        establish a
+                        coding culture on campus, reaching every student passionate about coding.
+                        The club's motto is to Create-Build-Innovate. The club was started by the Department of
+                        Computer Science and Engineering who wanted to interact with like-minded peers and explore the
+                        world of
+                        computer science.
+                        <li class="text-justify">Learn with community. Sessions are taken on regular basis by Alumni
+                            Team and
+                            Mentors.</li>
+                        <li class="text-justify">We value the power of influence. We believe people here will be the
+                            foundation
+                            of great coders.</li>
+                        <li class="text-justify">We learn together and help each other so that all people of community
+                            grow with
+                            each other.</li></p>
+                        <br>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<br><br>
+
+{% endblock fullview %}

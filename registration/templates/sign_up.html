@@ -1,0 +1,57 @@
+{% extends 'registration/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block fullview%}
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card">
+                    
+                    <div class="card-body">
+                        <!-- <div class="row">
+                            <div class="col-md-12">
+                                {% if messages %}
+                                {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }}">
+                                    {{ message }}
+                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                {% endfor %}
+                                {% endif %}
+                            </div></div> -->
+                            <div class="pt-4">
+                                {% if messages %}
+                                {% for message in messages %}
+                                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                        {{ message }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                    </div>
+                                {% endfor %}
+                                {% endif %}
+                            </div>    
+                        
+                        <h4 class="text-center text-uppercase mb-3"><b>
+                            Student Sign Up
+                        </b></h4>
+                        <form method="POST">
+                            {% csrf_token %}
+                            <fieldset class="form-group">
+                                {{ form|crispy }}
+                            </fieldset>
+                            <div class="form-group">
+                                <button class="btn btn-outline-success" type="submit">Sign Up</button>
+                            </div>
+                            <p class="text-center mt-3">
+                                Already have a account?
+                                <a href="/sign-in/"><b>Sign In</b></a>
+                            </p>
+                            
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

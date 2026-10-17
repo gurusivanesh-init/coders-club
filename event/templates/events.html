@@ -1,0 +1,45 @@
+{% extends "registration/base.html" %}
+{% load crispy_forms_tags %}
+{% block fullview %}
+<section class="text-center">
+  <div class="row wow fadeIn">
+    {%if events%}
+    {% for event in events %}
+    <div class="col-lg-4 col-md-6 mb-4">
+      <div class="card">
+        <div class="view overlay">
+          <img src="{{event.Event_Poster}}" class="card-img-top" alt="">
+        </div>
+        <div class="card-body text-center" style="padding-bottom:0px !important;">
+          <h5 class="card-title"><strong>{{ event.Event_Name}}</strong></h5>
+          <p class="card-text" style="text-align:left !important;">{{event.Event_Rich_Description}}</p>
+
+        </div>
+        <div class="card-footer" style="padding-right: 2px !important;padding-left: 2px !important;">
+          <strong style="padding-right: 10px;">{{event.Event_Date|date:"F d, Y"}} | 
+            {{event.Event_Date|time:"h:i A"}}</strong>
+          {% if event.Contest_State %}
+          <a href="{{event.Event_Link}}" class="btn-sm btn-success">Register</a>
+          {%else%}
+          <spam href="#" class="btn-sm btn-secondary">Closed</spam>
+          {%endif%}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {%else%}
+  <div class="card text-center" style="width: 100%;">
+    <div class="card-header">
+      Stay Tuned !
+    </div>
+    <div class="card-body">
+      <h5 class="card-title">More Events Upcoming</h5>
+
+    </div>
+  </div>
+  {%endif%}
+</section>
+<br>
+{% endblock fullview %}
